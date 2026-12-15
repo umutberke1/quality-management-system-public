@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "static-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5510"],
+      "port": 5510
+    },
+    {
+      "name": "client",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/client/node_modules/vite/bin/vite.js", "src/client", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/server/Bu.Kys.Api", "--launch-profile", "http", "--urls", "http://localhost:8090"],
+      "port": 8090,
+      "autoPort": false,
+      "url": "http://localhost:8090"
+    },
+    {
+      "name": "api-testdb",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "ops/test-data/start-test-api.ps1"],
+      "port": 8090,
+      "autoPort": false,
+      "url": "http://localhost:8090"
+    },
+    {
+      "name": "client-api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/client/node_modules/vite/bin/vite.js", "src/client", "--port", "5174", "--strictPort", "--mode", "local-api"],
+      "port": 5174,
+      "autoPort": false
+    }
+  ]
+}

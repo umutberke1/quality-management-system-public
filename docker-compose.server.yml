@@ -1,0 +1,39 @@
+# Okul sunucusu için dağıtım dosyası.
+# Veritabanı servisi yoktur: API, Ekip 18'in yönettiği merkezi PostgreSQL'e bağlanır.
+# Kullanım (sunucuda): cp .env.server.example .env  ->  değerleri doldur  ->
+#   docker compose -f docker-compose.server.yml up -d --build
+# Dışarıdan erişim: web <sunucu>:3003, API <sunucu>:4003
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/server/Bu.Kys.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Persistence__Provider: Postgres
+      # DDL yetkimiz yok; tabloları DBA ekibi schema.sql ile kurar.
+      Persistence__ApplyMigrations: "false"
+      ConnectionStrings__KysDatabase: ${KYS_DATABASE_CONNECTION:?KYS_DATABASE_CONNECTION .env dosyasında tanımlanmalı}
+      Frontend__Origin: ${FRONTEND_ORIGIN:?FRONTEND_ORIGIN .env içinde tanımlanmalı}
+      # Sunucuda yalnız HTTP portları var; HTTPS kurulunca bu satır kaldırılmalı.
+      Https__Redirect: "false"
+      # Yüklenen belgeler veritabanında değil bu klasörde (kalıcı birim) tutulur.
+      Storage__Root: /app/storage
+    volumes:
+      - kys-storage:/app/storage
+    ports:
+      - "0.0.0.0:4000:8080"
+
+  web:
+    build:
+      context: ./src/client
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:3000:80"
+    depends_on:
+      - api
+
+volumes:
+  kys-storage:

@@ -1,0 +1,6 @@
+@Bu.Kys.Api_HostAddress = http://localhost:5282
+
+GET {{Bu.Kys.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

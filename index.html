@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Antalya Belek Üniversitesi Bütünleşik Kalite Yönetim Sistemi frontend taslağı">
+  <title>BU | Bütünleşik Kalite Yönetim Sistemi</title>
+  <link rel="icon" href="src/client/src/assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Ana navigasyon">
+      <a class="brand" href="#" aria-label="Antalya Belek Üniversitesi BKYS ana sayfa">
+        <img src="src/client/src/assets/logo-dark.png" alt="Antalya Belek Üniversitesi" width="186" height="58">
+      </a>
+
+      <div class="system-name">
+        <span>BKYS 1.5</span>
+        <p>Bütünleşik Kalite Yönetim Sistemi</p>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav">
+        <button class="nav-item active" data-module="dashboard" aria-current="page"><span class="nav-icon" data-icon="grid"></span>Genel Bakış</button>
+        <p class="nav-label">Yönetim</p>
+        <button class="nav-item" data-module="policy"><span class="nav-icon" data-icon="file"></span>Politika</button>
+        <button class="nav-item" data-module="strategy"><span class="nav-icon" data-icon="target"></span>Stratejik Plan</button>
+        <button class="nav-item" data-module="control"><span class="nav-icon" data-icon="shield"></span>İç Kontrol</button>
+        <button class="nav-item" data-module="process"><span class="nav-icon" data-icon="flow"></span>Süreç Yönetimi</button>
+        <button class="nav-item" data-module="activity"><span class="nav-icon" data-icon="calendar"></span>Faaliyet Planları</button>
+        <button class="nav-item" data-module="risk"><span class="nav-icon" data-icon="warning"></span>Risk Yönetimi <span class="nav-count">6</span></button>
+        <button class="nav-item" data-module="performance"><span class="nav-icon" data-icon="chart"></span>Performans</button>
+        <button class="nav-item" data-module="improvement"><span class="nav-icon" data-icon="refresh"></span>İyileştirme</button>
+        <p class="nav-label">Kayıt ve iletişim</p>
+        <button class="nav-item" data-module="documents"><span class="nav-icon" data-icon="folder"></span>Belge Yönetimi</button>
+        <button class="nav-item" data-module="reports"><span class="nav-icon" data-icon="report"></span>Raporlar</button>
+        <button class="nav-item" data-module="announcements"><span class="nav-icon" data-icon="bell"></span>Duyurular <span class="nav-dot" aria-label="Yeni duyuru"></span></button>
+        <button class="nav-item" data-module="system"><span class="nav-icon" data-icon="settings"></span>Sistem Yönetimi</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="avatar" aria-hidden="true">UK</div>
+        <div><strong>Umut Kayalık</strong><small>Birim Kalite Sorumlusu</small></div>
+        <button class="icon-button" aria-label="Oturum menüsü" title="Oturum menüsü"><span data-icon="more"></span></button>
+      </div>
+    </aside>
+
+    <button class="sidebar-scrim" id="sidebar-scrim" aria-label="Menüyü kapat" hidden></button>
+
+    <main id="main" tabindex="-1">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Menüyü aç" aria-expanded="false"><span data-icon="menu"></span></button>
+        <div class="breadcrumbs"><span>Kalite Yönetimi</span><span>/</span><strong id="breadcrumb-current">Genel Bakış</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search">
+            <span data-icon="search" aria-hidden="true"></span>
+            <span class="sr-only">Sistemde ara</span>
+            <input id="global-search" type="search" placeholder="Belge, süreç veya faaliyet ara...">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <div class="notification-wrap">
+            <button class="icon-button notification-button" aria-label="Bildirimler" title="Bildirimler" aria-haspopup="dialog" aria-expanded="false" aria-controls="notification-panel"><span data-icon="bell"></span><i></i></button>
+            <div class="notification-panel" id="notification-panel" role="dialog" aria-labelledby="notification-title" hidden>
+              <div class="notification-head">
+                <div><h2 id="notification-title">Bildirimler</h2><p><span id="notification-unread">3</span> okunmamış bildirim</p></div>
+                <button class="notification-mark" type="button">Tümünü okundu işaretle</button>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread"><span class="notification-icon warning" data-icon="warning"></span><div><strong>İç tetkik bulgusu için süre doluyor</strong><p>Bilgi İşlem Daire Başkanlığı düzeltici faaliyet yanıtı 2 gün içinde bekleniyor.</p><small>15 dakika önce</small></div></li>
+                <li class="notification-item unread"><span class="notification-icon blue" data-icon="folder"></span><div><strong>Doküman onayınızı bekliyor</strong><p>PR-KYS-04 Doküman Kontrol Prosedürü revizyon 3 onaya gönderildi.</p><small>1 saat önce</small></div></li>
+                <li class="notification-item unread"><span class="notification-icon success" data-icon="check"></span><div><strong>Faaliyet planı onaylandı</strong><p>2026 Eğitim-Öğretim faaliyet planı Kalite Komisyonu tarafından onaylandı.</p><small>Dün, 16:40</small></div></li>
+                <li class="notification-item"><span class="notification-icon brand" data-icon="bell"></span><div><strong>Yeni duyuru yayımlandı</strong><p>Öz değerlendirme raporu hazırlık takvimi duyuruldu.</p><small>3 gün önce</small></div></li>
+              </ul>
+              <button class="notification-footer" type="button">Tüm duyuruları gör <span data-icon="arrow"></span></button>
+            </div>
+          </div>
+          <a class="site-link" href="https://www.belek.edu.tr/" target="_blank" rel="noreferrer">Üniversite sitesi <span data-icon="external"></span></a>
+        </div>
+      </header>
+
+      <div class="page" id="dashboard-view">
+        <section class="welcome" aria-labelledby="page-title">
+          <div>
+            <h1 id="page-title">Kalite süreçlerinde ortak görünüm</h1>
+            <p class="lead">Stratejik hedeflerden kanıt belgelerine kadar kurum genelindeki ilerlemeyi tek yerde izleyin.</p>
+            <div class="welcome-meta">
+              <span id="today">9 Kasım 2026, Pazartesi</span>
+              <span class="draft-status"><span data-icon="info"></span>Frontend taslağı · örnek veriler</span>
+            </div>
+          </div>
+          <div class="welcome-actions">
+            <label class="select-control"><span>Birim</span><select id="unit-filter"><option>Tüm birimler</option><option>Mühendislik Mimarlık Fakültesi</option><option>Öğrenci İşleri Daire Başkanlığı</option><option>Kalite Koordinatörlüğü</option></select></label>
+            <label class="select-control compact"><span>Dönem</span><select id="year-filter"><option>2026</option><option>2025</option><option>2024</option></select></label>
+          </div>
+        </section>
+
+        <section class="status-strip" aria-label="Dönem özeti">
+          <article><span class="status-icon red" data-icon="clock"></span><div><strong data-base="12">12</strong><p>Onay bekleyen işlem</p></div><small>3'ü bugün</small></article>
+          <article><span class="status-icon amber" data-icon="warning"></span><div><strong data-base="6">6</strong><p>Yüksek öncelikli risk</p></div><small>2 yeni</small></article>
+          <article><span class="status-icon blue" data-icon="file"></span><div><strong data-base="28">28</strong><p>Kanıt bekleyen faaliyet</p></div><small>Bu ay</small></article>
+          <article><span class="status-icon green" data-icon="check"></span><div><strong data-base="84">%84</strong><p>Genel gerçekleşme</p></div><small class="trend"><span data-icon="up"></span> %6</small></article>
+        </section>
+
+        <div class="content-grid">
+          <div class="main-column">
+            <section class="panel performance-panel" aria-labelledby="performance-title">
+              <div class="panel-head">
+                <div><h2 id="performance-title">Kurumsal performans görünümü</h2><p>2026 hedefleri ve birimlerden gelen gerçekleşme verileri</p></div>
+                <div class="legend"><span><i class="goal"></i>Hedef</span><span><i class="actual"></i>Gerçekleşme</span></div>
+              </div>
+              <div class="performance-body">
+                <div class="gauge-wrap">
+                  <div class="gauge" style="--value:84"><div><strong>%84</strong><span>Genel başarı</span></div></div>
+                  <p>76 göstergenin 64'ü hedef aralığında</p>
+                </div>
+                <div class="progress-list">
+                  <div><span><b>Eğitim-Öğretim</b><em>%91</em></span><div class="track"><i style="--w:91%"></i><u style="--goal:88%"></u></div></div>
+                  <div><span><b>Araştırma-Geliştirme</b><em>%78</em></span><div class="track"><i style="--w:78%"></i><u style="--goal:84%"></u></div></div>
+                  <div><span><b>Toplumsal Katkı</b><em>%82</em></span><div class="track"><i style="--w:82%"></i><u style="--goal:80%"></u></div></div>
+                  <div><span><b>Liderlik ve Kalite</b><em>%86</em></span><div class="track"><i style="--w:86%"></i><u style="--goal:90%"></u></div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel tasks-panel" aria-labelledby="tasks-title">
+              <div class="panel-head">
+                <div><h2 id="tasks-title">Öncelikli işler</h2><p>Süresi yaklaşan ve işlem bekleyen kayıtlar</p></div>
+                <div class="segmented" role="group" aria-label="İş filtreleri"><button class="active" data-task-filter="all">Tümü <span>8</span></button><button data-task-filter="mine">Bana atanan <span>3</span></button><button data-task-filter="approval">Onay <span>5</span></button></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>İş / Modül</th><th>Sorumlu birim</th><th>Termin</th><th>Durum</th><th><span class="sr-only">İşlem</span></th></tr></thead>
+                  <tbody id="task-rows">
+                    <tr data-kind="mine approval"><td><strong>2026 Birim Faaliyet Planı</strong><small>Faaliyet Planları · FP-2026-041</small></td><td>Mühendislik Mimarlık Fakültesi</td><td><b class="due urgent">Bugün</b></td><td><span class="badge warning">Onay bekliyor</span></td><td><button class="row-action" aria-label="Faaliyet planını aç"><span data-icon="arrow"></span></button></td></tr>
+                    <tr data-kind="approval"><td><strong>Süreç performans kanıtları</strong><small>Performans · SPK-2026-118</small></td><td>Öğrenci İşleri Daire Başkanlığı</td><td><b class="due">12 Kas</b></td><td><span class="badge danger">Kanıt eksik</span></td><td><button class="row-action" aria-label="Süreç kaydını aç"><span data-icon="arrow"></span></button></td></tr>
+                    <tr data-kind="mine"><td><strong>Risk değerlendirme revizyonu</strong><small>Risk Yönetimi · RSK-2026-024</small></td><td>Bilgi İşlem Daire Başkanlığı</td><td><b class="due">14 Kas</b></td><td><span class="badge info">Devam ediyor</span></td><td><button class="row-action" aria-label="Risk kaydını aç"><span data-icon="arrow"></span></button></td></tr>
+                    <tr data-kind="approval"><td><strong>Doküman revizyon talebi</strong><small>Belge Yönetimi · DRT-2026-033</small></td><td>Kalite Koordinatörlüğü</td><td><b class="due">18 Kas</b></td><td><span class="badge neutral">Taslak</span></td><td><button class="row-action" aria-label="Doküman talebini aç"><span data-icon="arrow"></span></button></td></tr>
+                  </tbody>
+                </table>
+                <div class="empty-state" id="task-empty" hidden><span data-icon="search"></span><strong>Eşleşen kayıt bulunamadı</strong><p>Arama ifadenizi veya seçili filtreyi değiştirin.</p></div>
+              </div>
+              <button class="text-button">Tüm işleri görüntüle <span data-icon="arrow"></span></button>
+            </section>
+
+            <section class="module-directory" aria-labelledby="module-title">
+              <div class="section-heading"><div><h2 id="module-title">Kılavuzdaki tüm modüller</h2><p>BKYS 1.5 yapısına göre hızlı erişim</p></div><small>12 modül</small></div>
+              <div class="module-list" id="module-list">
+                <button data-module="strategy"><span data-icon="target"></span><div><strong>Stratejik Plan</strong><small>Misyon, amaç, hedef ve göstergeler</small></div><i data-icon="arrow"></i></button>
+                <button data-module="process"><span data-icon="flow"></span><div><strong>Süreç Yönetimi</strong><small>Üst, ana, alt süreç ve kütük</small></div><i data-icon="arrow"></i></button>
+                <button data-module="risk"><span data-icon="warning"></span><div><strong>Risk Yönetimi</strong><small>Matris, kütük, izleme ve revizyon</small></div><i data-icon="arrow"></i></button>
+                <button data-module="documents"><span data-icon="folder"></span><div><strong>Belge Yönetimi</strong><small>Dokümantasyon, talep ve revizyon</small></div><i data-icon="arrow"></i></button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="cycle-panel" aria-labelledby="cycle-title">
+              <div class="panel-head"><div><h2 id="cycle-title">PUKÖ döngüsü</h2><p>2026 kalite dönemi</p></div><button class="icon-button" aria-label="PUKÖ detayları"><span data-icon="more"></span></button></div>
+              <div class="cycle-visual" aria-label="Planla yüzde 100, Uygula yüzde 82, Kontrol Et yüzde 64, Önlem Al yüzde 38">
+                <div class="cycle-center"><strong>%71</strong><span>Dönem ilerlemesi</span></div>
+                <button style="--p:100" data-cycle="Planla"><b>Planla</b><small>%100</small></button>
+                <button style="--p:82" data-cycle="Uygula"><b>Uygula</b><small>%82</small></button>
+                <button style="--p:64" data-cycle="Kontrol Et"><b>Kontrol Et</b><small>%64</small></button>
+                <button style="--p:38" data-cycle="Önlem Al"><b>Önlem Al</b><small>%38</small></button>
+              </div>
+              <p class="cycle-note"><span data-icon="info"></span><span><strong>Kontrol aşamasında 9 kayıt bekliyor.</strong> Kanıt doğrulamalarını tamamlayın.</span></p>
+            </section>
+
+            <section class="activity-feed" aria-labelledby="activity-title">
+              <div class="panel-head"><div><h2 id="activity-title">Son hareketler</h2><p>Kurum genelindeki güncellemeler</p></div></div>
+              <ol>
+                <li><span class="feed-icon green" data-icon="check"></span><div><p><strong>Kalite Koordinatörlüğü</strong> faaliyet planını onayladı.</p><small>8 dk önce · FP-2026-038</small></div></li>
+                <li><span class="feed-icon blue" data-icon="file"></span><div><p><strong>Öğrenci İşleri</strong> yeni kanıt belgesi yükledi.</p><small>42 dk önce · KNT-2026-226</small></div></li>
+                <li><span class="feed-icon amber" data-icon="warning"></span><div><p><strong>Bilgi İşlem</strong> risk kaydını güncelledi.</p><small>2 sa önce · RSK-2026-024</small></div></li>
+                <li><span class="feed-icon neutral" data-icon="refresh"></span><div><p><strong>Mimarlık Fakültesi</strong> iyileştirme planını revize etti.</p><small>Dün · İYF-2026-012</small></div></li>
+              </ol>
+              <button class="text-button">Tüm hareketler <span data-icon="arrow"></span></button>
+            </section>
+
+            <section class="guide-note">
+              <span data-icon="book"></span>
+              <div><strong>BKYS kullanım kılavuzu</strong><p>Modül adımları, rol açıklamaları ve örnek ekranlar.</p><a href="assets/bkys-15-kullanim-kilavuzu.pdf" target="_blank">Kılavuzu aç <span data-icon="external"></span></a></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <div class="page module-view" id="module-view" hidden>
+        <button class="back-button" id="back-dashboard"><span data-icon="back"></span> Genel bakışa dön</button>
+        <section class="module-hero">
+          <div class="module-hero-icon" id="module-hero-icon"><span data-icon="target"></span></div>
+          <div><h1 id="module-view-title">Stratejik Plan Yönetimi</h1><p class="lead" id="module-view-description">Misyon, vizyon, amaç, hedef ve performans göstergelerini yönetin.</p></div>
+          <button class="primary-button" id="new-record"><span data-icon="plus"></span> Yeni kayıt</button>
+        </section>
+        <section class="module-workspace">
+          <div class="workspace-main">
+            <div class="panel-head"><div><h2 id="module-list-title">Kayıtlar</h2><p>Bu frontend taslağındaki örnek veriler</p></div><label class="inline-search"><span data-icon="search"></span><input type="search" placeholder="Kayıtlarda ara"></label></div>
+            <div class="record-list" id="record-list"></div>
+          </div>
+          <aside class="workspace-guide">
+            <h2>Kılavuz akışı</h2>
+            <ol id="guide-steps"></ol>
+            <p><span data-icon="info"></span> Bu ekran kılavuzdaki temel adımların etkileşimli frontend karşılığıdır. Veriler kaydedilmez.</p>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><span data-icon="check"></span><p></p></div>
+  <script src="app.js"></script>
+</body>
+</html>
