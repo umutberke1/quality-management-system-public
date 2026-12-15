@@ -25,6 +25,9 @@ services:
       Https__Redirect: "false"
       # Vekil bu makinede değilse IP'si .env dosyasında verilir (varsayılan: yalnız döngü adresi).
       ForwardedHeaders__TrustedProxies: ${FORWARDED_PROXY_IPS:-}
+      # İsteğe bağlı test yöneticisi: yalnız SEED_ALLOW_ON_SERVER=true ve parola doluyken, kullanıcı tablosu boşsa oluşur.
+      Seed__AllowOnServer: ${SEED_ALLOW_ON_SERVER:-false}
+      Seed__AdminPassword: ${SEED_ADMIN_PASSWORD:-}
       # Yüklenen belgeler veritabanında değil bu klasörde (kalıcı birim) tutulur.
       Storage__Root: /app/storage
     volumes:

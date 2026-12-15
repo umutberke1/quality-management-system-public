@@ -66,7 +66,7 @@ Uygulamaya giriş API üzerinden yapılır; parolalar PBKDF2 ile hash'lenir, otu
 - Docker ile: `.env` dosyasındaki `SEED_ADMIN_PASSWORD` değeri (en az 8 karakter). Hesap zaten oluşmuşsa değeri değiştirmek parolayı değiştirmez; yerel veritabanını sıfırlamak için `docker compose down -v`.
 - Docker olmadan: `dotnet user-secrets set "Seed:AdminPassword" "<parola>" --project src/server/Bu.Kys.Api`
 
-Merkezi okul veritabanında bu otomatik hesap oluşturulmaz.
+Merkezi okul veritabanında bu hesap varsayılan olarak oluşturulmaz. Sunucuda deneme için `.env` içinde `SEED_ALLOW_ON_SERVER=true` ve `SEED_ADMIN_PASSWORD=<parola>` verilirse, yalnız kullanıcı tablosu boşsa aynı test yöneticisi oluşturulur; hesap oluşunca bu iki satır `.env` dosyasından silinir.
 
 Bu modda API yeniden başlatıldığında bütün kayıtlar sıfırlanır. Docker'daki API 8080 portunu kullanıyorsa yerel API'yi 8090'da çalıştırıp istemciyi `npm run dev -- --mode local-api` ile başlatın (Claude Code için `.claude/launch.json` içindeki `api` ve `client-api`).
 

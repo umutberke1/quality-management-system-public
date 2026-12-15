@@ -59,12 +59,25 @@ if (app.Configuration.GetValue<bool>("Persistence:ApplyMigrations"))
     await app.Services.ApplyDatabaseMigrationsAsync();
 }
 await app.Services.EnsureInMemoryDatabaseAsync();
-// İlk yönetici yalnız yerel ortamda (yerel PostgreSQL veya bellek içi depo) oluşturulur; merkezi veritabanında hiç çalışmaz.
+// İlk yönetici varsayılan olarak yalnız yerel ortamda (yerel PostgreSQL veya bellek içi depo) oluşturulur.
 var usesLocalStore = app.Configuration.GetValue<bool>("Persistence:ApplyMigrations")
     || !string.Equals(app.Configuration["Persistence:Provider"], "Postgres", StringComparison.OrdinalIgnoreCase);
 if (app.Environment.IsDevelopment() && usesLocalStore)
 {
     await app.Services.SeedInitialAdministratorAsync(app.Configuration, app.Logger);
+}
+else if (app.Configuration.GetValue<bool>("Seed:AllowOnServer"))
+{
+    // Merkezi veritabanında yalnız bilinçli açılırsa ve kullanıcı tablosu boşsa test yöneticisi oluşturulur (yalnız sahte test hesabı;
+    // parola .env'den gelir, veritabanında hash olarak saklanır). Hesap oluşunca Seed__AllowOnServer ve parola .env'den kaldırılmalıdır.
+    try
+    {
+        await app.Services.SeedInitialAdministratorAsync(app.Configuration, app.Logger);
+    }
+    catch (Exception exception)
+    {
+        app.Logger.LogError(exception, "Sunucuda ilk yönetici oluşturulamadı; API yine de başlatılıyor.");
+    }
 }
 app.UseExceptionHandler();
 app.UseMiddleware<CorrelationIdMiddleware>();
