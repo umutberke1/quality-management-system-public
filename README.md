@@ -19,6 +19,8 @@ BKYS 1.5 kullanım kılavuzundaki 13 modül veritabanına bağlı olarak çalı�
 
 Kök dizindeki `index.html`, `styles.css` ve `app.js` dosyaları önceki statik prototiptir. Ürün kodu `src/client` ve `src/server` altında geliştirilir.
 
+Herkese açık kopya: <https://github.com/umutberke1/quality-management-system-public>. Bu kopya geçmişsizdir ve sunucu erişim bilgileri ile DBA belgeleri çıkarılmıştır; geliştirme özel depoda sürer.
+
 ## Yerel çalıştırma
 
 ### Gereksinimler
@@ -119,6 +121,17 @@ curl http://localhost:4000/health/ready
 ```
 
 Sunucuda şu an yalnız HTTP olduğu için API'nin HTTPS yönlendirmesi `Https__Redirect=false` ile kapalıdır; sertifika veya HTTPS sonlandıran bir ters vekil kurulunca bu ayar kaldırılmalıdır. Tablolar DBA tarafından kurulduğundan `Persistence__ApplyMigrations` sunucuda kapalı kalır.
+
+### Herkese açık kopyayı güncelleme
+
+Herkese açık depoya bu depo hiçbir zaman doğrudan push edilmez; geçmişinde sunucu bilgileri vardır. Güncelleme yalnız şu betikle yapılır (Git Bash):
+
+```bash
+ops/public/publish-public.sh                 # origin/main'i ../quality-management-system-public klasörüne aktarır
+REF=HEAD ops/public/publish-public.sh        # henüz birleşmemiş bir sürümü aktarmak için
+```
+
+Betik sunucu belgelerini siler, bağlantı bilgilerini yer tutucuyla değiştirir, Office belgeleri dahil tüm dosyaları `ops/public/forbidden-patterns.txt` desenlerine ve genel şifre/IP kalıplarına göre tarar; bir eşleşme bulursa commit oluşturmadan durur. Push etmez: `git -C ../quality-management-system-public show --stat` ile inceleyip kendiniz push edin. Herkese açık depodaki `public-guard` iş akışı aynı taramayı her push ve PR'da yeniden çalıştırır; desenler orada `FORBIDDEN_PATTERNS` sırrında durur. Yeni bir gizli değer (sunucu, kullanıcı adı, port) projeye girerse önce `forbidden-patterns.txt` dosyasına ve bu sırra ekleyin. `ops/public/` klasörü herkese açık kopyaya aktarılmaz.
 
 ## Doğrulama
 

@@ -1,0 +1,21 @@
+# Herkese açık depoda .github/workflows/public-guard.yml olarak durur.
+# Asıl kaynak özel depodaki ops/public/public-guard.yml dosyasıdır.
+name: public-guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hassas bilgi taraması
+        env:
+          FORBIDDEN_PATTERNS: ${{ secrets.FORBIDDEN_PATTERNS }}
+          REQUIRE_PATTERNS: ${{ github.event_name == 'push' && '1' || '0' }}
+        run: bash .github/scripts/public-scan.sh .
