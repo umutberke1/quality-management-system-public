@@ -112,14 +112,14 @@ Sağlık kontrolleri: `/health/live` yalnız sürecin ayakta olduğunu söyler v
 
 ### Okul sunucusuna dağıtım
 
-Sunucuda (Ekip 03 container'ı) veritabanı servisi çalışmaz; API merkezi PostgreSQL'e bağlanır. Servisler Docker `--network host` (compose’ta `network_mode: host`) ile ayağa kalkar: web `3003`, API `4003` portunu doğrudan dinler. Dışarıdaki ters vekil `https://bukalite.yaztasarim.com.tr/` isteklerini web’e, `/api/` isteklerini API’ye iletir ve TLS’i sonlandırır.
+Sunucuda (Ekip 03 container'ı) veritabanı servisi çalışmaz; API merkezi PostgreSQL'e bağlanır. Servisler Docker `--network host` (compose’ta `network_mode: host`) ile ayağa kalkar: web `3000`, API `4000` portunu dinler. Dışarıdaki ters vekil (`3003` → `3000`, `4003` → `4000`) `https://bukalite.yaztasarim.com.tr/` isteklerini web’e, `/api/` isteklerini API’ye iletir ve TLS’i sonlandırır.
 
 ```bash
 git clone https://github.com/umutberke1/quality-management-system.git && cd quality-management-system
 cp .env.server.example .env   # KYS_DATABASE_CONNECTION satırını DBA'dan gelen bilgilerle doldurun
 docker compose -f docker-compose.server.yml up -d --build
-ss -ltn | grep -E ':(3003|4003)\b'        # iki port da dinlemeli
-curl http://127.0.0.1:4003/health/ready
+ss -ltn | grep -E ':(3000|4000)\b'        # iki port da dinlemeli
+curl http://127.0.0.1:4000/health/ready
 curl https://bukalite.yaztasarim.com.tr/health/ready
 ```
 
