@@ -1,39 +1,42 @@
-# Okul sunucusu için dağıtım dosyası.
+# Okul sunucusu (ekip03) için dağıtım dosyası; servisler host ağında (network_mode: host) çalışır.
 # Veritabanı servisi yoktur: API, Ekip 18'in yönettiği merkezi PostgreSQL'e bağlanır.
 # Kullanım (sunucuda): cp .env.server.example .env  ->  değerleri doldur  ->
 #   docker compose -f docker-compose.server.yml up -d --build
-# Dışarıdan erişim: web <sunucu>:3003, API <sunucu>:4003
+# Adres: https://bukalite.yaztasarim.com.tr (web 3003, /api/ -> API 4003). TLS ve HTTP->HTTPS yönlendirmesi dışarıdaki vekilde.
+# Host ağında `ports:` kullanılmaz ve servisler birbirine ad ile değil 127.0.0.1 ile ulaşır.
 
 services:
   api:
     build:
       context: .
       dockerfile: src/server/Bu.Kys.Api/Dockerfile
+    network_mode: host
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      # Ekip 03'e ayrılan API portu (Dockerfile'daki 8080 varsayılanını ezer).
+      ASPNETCORE_URLS: http://+:4003
       Persistence__Provider: Postgres
       # DDL yetkimiz yok; tabloları DBA ekibi schema.sql ile kurar.
       Persistence__ApplyMigrations: "false"
       ConnectionStrings__KysDatabase: ${KYS_DATABASE_CONNECTION:?KYS_DATABASE_CONNECTION .env dosyasında tanımlanmalı}
-      Frontend__Origin: ${FRONTEND_ORIGIN:?FRONTEND_ORIGIN .env içinde tanımlanmalı}
-      # Sunucuda yalnız HTTP portları var; HTTPS kurulunca bu satır kaldırılmalı.
+      Frontend__Origin: ${FRONTEND_ORIGIN:-https://bukalite.yaztasarim.com.tr}
+      # HTTPS'e yönlendirmeyi dışarıdaki vekil yapar; burada açılırsa yönlendirme döngüsü olur.
       Https__Redirect: "false"
+      # Vekil bu makinede değilse IP'si .env dosyasında verilir (varsayılan: yalnız döngü adresi).
+      ForwardedHeaders__TrustedProxies: ${FORWARDED_PROXY_IPS:-}
       # Yüklenen belgeler veritabanında değil bu klasörde (kalıcı birim) tutulur.
       Storage__Root: /app/storage
     volumes:
       - kys-storage:/app/storage
-    ports:
-      - "0.0.0.0:4000:8080"
 
   web:
     build:
       context: ./src/client
+      args:
+        NGINX_CONF: nginx.server.conf
+    network_mode: host
     restart: unless-stopped
-    ports:
-      - "0.0.0.0:3000:80"
-    depends_on:
-      - api
 
 volumes:
   kys-storage:

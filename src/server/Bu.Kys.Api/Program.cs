@@ -7,6 +7,7 @@ using Bu.Kys.Domain.Identity;
 using Microsoft.AspNetCore.Authentication;
 using Bu.Kys.Infrastructure;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
@@ -37,7 +38,21 @@ builder.Services.AddCors(options => options.AddPolicy("frontend", policy => poli
     .AllowAnyHeader()
     .AllowAnyMethod()));
 
+// Okul sunucusunda TLS'i ters vekil (nginx) sonlandırır; şema, istemci IP'si ve ana makine X-Forwarded-* başlıklarından gelir.
+// Başlıklara yalnız güvenilen vekilden gelince uyulur: varsayılan döngü adresidir, ek vekil IP'leri
+// ForwardedHeaders:TrustedProxies (virgülle ayrılmış) ile verilir.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
+    var trusted = builder.Configuration["ForwardedHeaders:TrustedProxies"] ?? "";
+    foreach (var address in trusted.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    {
+        if (System.Net.IPAddress.TryParse(address, out var ip)) options.KnownProxies.Add(ip);
+    }
+});
+
 var app = builder.Build();
+app.UseForwardedHeaders();
 // Yalnız yerel geliştirme veritabanında açılır; merkezi sunucuda DDL yetkisi yoktur, tabloları DBA ekibi kurar.
 if (app.Configuration.GetValue<bool>("Persistence:ApplyMigrations"))
 {
@@ -53,8 +68,8 @@ if (app.Environment.IsDevelopment() && usesLocalStore)
 }
 app.UseExceptionHandler();
 app.UseMiddleware<CorrelationIdMiddleware>();
-// Okul sunucusunda henüz yalnız HTTP portları var; orada Https:Redirect=false ile kapatılır.
-// Sertifika veya HTTPS sonlandıran bir ters vekil kurulunca yeniden açılmalıdır.
+// Okul sunucusunda HTTPS yönlendirmesini ters vekil yapar, API düz HTTP dinler; orada Https:Redirect=false kalmalıdır
+// (açılırsa vekil ile API arasında yönlendirme döngüsü oluşabilir).
 if (!app.Environment.IsDevelopment() && app.Configuration.GetValue("Https:Redirect", true))
 {
     app.UseHttpsRedirection();

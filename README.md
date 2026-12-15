@@ -112,15 +112,18 @@ Sağlık kontrolleri: `/health/live` yalnız sürecin ayakta olduğunu söyler v
 
 ### Okul sunucusuna dağıtım
 
-Sunucuda (Ekip 03 container'ı) veritabanı servisi çalışmaz; API merkezi PostgreSQL'e bağlanır. Web `3000`, API `4000` portunda yayınlanır (dışarıdan `3003` / `4003`).
+Sunucuda (Ekip 03 container'ı) veritabanı servisi çalışmaz; API merkezi PostgreSQL'e bağlanır. Servisler Docker `--network host` (compose’ta `network_mode: host`) ile ayağa kalkar: web `3003`, API `4003` portunu doğrudan dinler. Dışarıdaki ters vekil `https://bukalite.yaztasarim.com.tr/` isteklerini web’e, `/api/` isteklerini API’ye iletir ve TLS’i sonlandırır.
 
 ```bash
+git clone https://github.com/umutberke1/quality-management-system.git && cd quality-management-system
 cp .env.server.example .env   # KYS_DATABASE_CONNECTION satırını DBA'dan gelen bilgilerle doldurun
 docker compose -f docker-compose.server.yml up -d --build
-curl http://localhost:4000/health/ready
+ss -ltn | grep -E ':(3003|4003)\b'        # iki port da dinlemeli
+curl http://127.0.0.1:4003/health/ready
+curl https://bukalite.yaztasarim.com.tr/health/ready
 ```
 
-Sunucuda şu an yalnız HTTP olduğu için API'nin HTTPS yönlendirmesi `Https__Redirect=false` ile kapalıdır; sertifika veya HTTPS sonlandıran bir ters vekil kurulunca bu ayar kaldırılmalıdır. Tablolar DBA tarafından kurulduğundan `Persistence__ApplyMigrations` sunucuda kapalı kalır.
+Repo özelse sunucuda klonlamak için GitHub erişimi (deploy key veya token) gerekir; bunlar depoya yazılmaz. HTTP→HTTPS yönlendirmesini ve TLS'i dışarıdaki vekil yapar, bu yüzden API'de `Https__Redirect=false` kalır (açılırsa yönlendirme döngüsü olur). API `X-Forwarded-For/Proto/Host` başlıklarını işler; vekil aynı makinede değilse IP'si `.env` içindeki `FORWARDED_PROXY_IPS` ile verilir. Tablolar DBA tarafından kurulduğundan `Persistence__ApplyMigrations` sunucuda kapalı kalır.
 
 ### Herkese açık kopyayı güncelleme
 
